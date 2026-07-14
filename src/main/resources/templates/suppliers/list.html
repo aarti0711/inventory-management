@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/nav :: head('Suppliers')}"></head>
+<body>
+<div class="app-shell">
+    <aside th:replace="~{fragments/nav :: sidebar('suppliers')}"></aside>
+
+    <main class="main-content">
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+
+        <div class="page-head">
+            <div>
+                <p class="eyebrow">Partners</p>
+                <h1 class="page-title">Suppliers</h1>
+            </div>
+            <a th:href="@{/suppliers/new}" class="btn btn-primary"><i class="bi bi-plus-lg"></i>New Supplier</a>
+        </div>
+
+        <div class="panel">
+            <div class="ledger-wrap">
+                <table class="ledger">
+                    <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="s : ${suppliers}">
+                        <td><strong th:text="${s.name}"></strong></td>
+                        <td class="mono" th:text="${s.email}"></td>
+                        <td class="mono" th:text="${s.phone}"></td>
+                        <td class="muted" th:text="${s.address}"></td>
+                        <td class="text-end">
+                            <a th:href="@{/suppliers/{id}/edit(id=${s.id})}" class="btn btn-outline btn-sm">Edit</a>
+                            <form th:action="@{/suppliers/{id}/delete(id=${s.id})}" method="post" style="display:inline"
+                                  onsubmit="return confirm('Delete this supplier?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr class="empty-row" th:if="${#lists.isEmpty(suppliers)}">
+                        <td colspan="5">No suppliers yet — add one to link it to your products.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

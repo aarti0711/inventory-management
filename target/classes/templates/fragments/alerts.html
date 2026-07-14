@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="alerts">
+    <div th:if="${success}" class="alert alert-success">
+        <span><i class="bi bi-check-circle-fill me-1"></i> <span th:text="${success}"></span></span>
+        <button type="button" onclick="this.parentElement.style.display='none'">&times;</button>
+    </div>
+    <div th:if="${error}" class="alert alert-error">
+        <span><i class="bi bi-exclamation-triangle-fill me-1"></i> <span th:text="${error}"></span></span>
+        <button type="button" onclick="this.parentElement.style.display='none'">&times;</button>
+    </div>
+</div>
+</body>
+</html>

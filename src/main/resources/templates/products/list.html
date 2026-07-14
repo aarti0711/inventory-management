@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/nav :: head('Products')}"></head>
+<body>
+<div class="app-shell">
+    <aside th:replace="~{fragments/nav :: sidebar('products')}"></aside>
+
+    <main class="main-content">
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+
+        <div class="page-head">
+            <div>
+                <p class="eyebrow">Catalog</p>
+                <h1 class="page-title">Products</h1>
+            </div>
+            <div style="display:flex; gap:0.6rem; align-items:center;">
+                <form th:action="@{/products}" method="get" class="search-form">
+                    <input type="text" name="name" placeholder="Search by name…" th:value="${searchTerm}">
+                    <button type="submit" class="btn btn-outline"><i class="bi bi-search"></i></button>
+                </form>
+                <a th:href="@{/products/new}" class="btn btn-primary"><i class="bi bi-plus-lg"></i>New Product</a>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="ledger-wrap">
+                <table class="ledger">
+                    <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Supplier</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="p : ${products}">
+                        <td><span class="bin-tag" th:text="${p.sku}"></span></td>
+                        <td><strong th:text="${p.name}"></strong></td>
+                        <td class="muted" th:text="${p.categoryName} ?: '—'"></td>
+                        <td class="muted" th:text="${p.supplierName} ?: '—'"></td>
+                        <td class="mono">$<span th:text="${#numbers.formatDecimal(p.price, 1, 2)}"></span></td>
+                        <td>
+                            <span class="stamp" th:classappend="${p.lowStock} ? 'stamp-warn' : 'stamp-ok'"
+                                  th:text="${p.quantity} + (${p.lowStock} ? ' low' : ' ok')"></span>
+                        </td>
+                        <td class="text-end">
+                            <a th:href="@{/products/{id}/stock(id=${p.id})}" class="btn btn-outline btn-sm">Stock</a>
+                            <a th:href="@{/products/{id}/edit(id=${p.id})}" class="btn btn-outline btn-sm">Edit</a>
+                            <form th:action="@{/products/{id}/delete(id=${p.id})}" method="post" style="display:inline"
+                                  onsubmit="return confirm('Delete this product?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr class="empty-row" th:if="${#lists.isEmpty(products)}">
+                        <td colspan="7">No products found.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/nav :: head(${isEdit} ? 'Edit Category' : 'New Category')}"></head>
+<body>
+<div class="app-shell">
+    <aside th:replace="~{fragments/nav :: sidebar('categories')}"></aside>
+
+    <main class="main-content" style="max-width: 620px;">
+        <div class="page-head">
+            <div>
+                <p class="eyebrow" th:text="${isEdit} ? 'Edit' : 'Create'">Create</p>
+                <h1 class="page-title" th:text="${isEdit} ? 'Edit Category' : 'New Category'">Category</h1>
+            </div>
+        </div>
+
+        <div class="panel">
+            <form th:action="${isEdit} ? @{/categories/{id}(id=${categoryId})} : @{/categories}"
+                  th:object="${category}" method="post">
+
+                <div class="field">
+                    <label>Name</label>
+                    <input type="text" th:field="*{name}" th:classappend="${#fields.hasErrors('name')} ? 'invalid'">
+                    <div class="error-text" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </div>
+
+                <div class="field">
+                    <label>Description</label>
+                    <textarea rows="3" th:field="*{description}"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Category</button>
+                    <a th:href="@{/categories}" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>

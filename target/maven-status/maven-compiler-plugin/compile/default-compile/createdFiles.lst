@@ -1,0 +1,13 @@
+com/inventory/management/dto/ProductDto$Request$RequestBuilder.class
+com/inventory/management/entity/Supplier$SupplierBuilder.class
+com/inventory/management/dto/CategoryDto$Request$RequestBuilder.class
+com/inventory/management/entity/StockTransaction$StockTransactionBuilder.class
+com/inventory/management/entity/Product$ProductBuilder.class
+com/inventory/management/dto/ProductDto$Response$ResponseBuilder.class
+com/inventory/management/dto/SupplierDto$Response$ResponseBuilder.class
+com/inventory/management/exception/ErrorResponse$ErrorResponseBuilder.class
+com/inventory/management/dto/StockTransactionDto$Response$ResponseBuilder.class
+com/inventory/management/dto/SupplierDto$Request$RequestBuilder.class
+com/inventory/management/entity/Category$CategoryBuilder.class
+com/inventory/management/dto/StockTransactionDto$Request$RequestBuilder.class
+com/inventory/management/dto/CategoryDto$Response$ResponseBuilder.class

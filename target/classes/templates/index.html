@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/nav :: head('Dashboard')}"></head>
+<body>
+<div class="app-shell">
+    <aside th:replace="~{fragments/nav :: sidebar('dashboard')}"></aside>
+
+    <main class="main-content">
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+
+        <div class="page-head">
+            <div>
+                <p class="eyebrow">Overview</p>
+                <h1 class="page-title">Dashboard</h1>
+                <p class="page-sub">A snapshot of stock on hand, right now.</p>
+            </div>
+        </div>
+
+        <div class="stat-grid">
+            <div class="panel stat">
+                <div class="stat-label">Total Products</div>
+                <div class="stat-value" th:text="${totalProducts}">0</div>
+                <a th:href="@{/products}" class="stat-link">View catalog &rarr;</a>
+            </div>
+            <div class="panel stat">
+                <div class="stat-label">Categories</div>
+                <div class="stat-value" th:text="${totalCategories}">0</div>
+                <a th:href="@{/categories}" class="stat-link">Manage &rarr;</a>
+            </div>
+            <div class="panel stat">
+                <div class="stat-label">Suppliers</div>
+                <div class="stat-value" th:text="${totalSuppliers}">0</div>
+                <a th:href="@{/suppliers}" class="stat-link">Manage &rarr;</a>
+            </div>
+            <div class="panel stat">
+                <div class="stat-label">Inventory Value</div>
+                <div class="stat-value">$<span class="mono" th:text="${#numbers.formatDecimal(totalInventoryValue, 1, 2)}">0.00</span></div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="page-head" style="margin-bottom: 1rem;">
+                <h3 class="mb-0" style="font-size:1.05rem;"><i class="bi bi-clipboard2-fill me-2"></i>Low Stock Manifest</h3>
+                <span class="stamp stamp-warn" th:text="${lowStockCount} + ' item' + (${lowStockCount == 1} ? '' : 's')">0 items</span>
+            </div>
+
+            <p class="muted" th:if="${lowStockCount == 0}">Everything is well stocked right now — nothing needs reordering.</p>
+
+            <div class="ledger-wrap" th:if="${lowStockCount > 0}">
+                <table class="ledger">
+                    <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>Product</th>
+                        <th>On Hand</th>
+                        <th>Reorder Level</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="p : ${lowStockProducts}">
+                        <td><span class="bin-tag" th:text="${p.sku}"></span></td>
+                        <td th:text="${p.name}"></td>
+                        <td><span class="mono" th:text="${p.quantity}"></span></td>
+                        <td><span class="mono muted" th:text="${p.reorderLevel}"></span></td>
+                        <td class="text-end">
+                            <a th:href="@{/products/{id}/stock(id=${p.id})}" class="btn btn-primary btn-sm">Restock</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

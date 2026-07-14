@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/nav :: head(${isEdit} ? 'Edit Product' : 'New Product')}"></head>
+<body>
+<div class="app-shell">
+    <aside th:replace="~{fragments/nav :: sidebar('products')}"></aside>
+
+    <main class="main-content" style="max-width: 760px;">
+        <div class="page-head">
+            <div>
+                <p class="eyebrow" th:text="${isEdit} ? 'Edit' : 'Create'">Create</p>
+                <h1 class="page-title" th:text="${isEdit} ? 'Edit Product' : 'New Product'">Product</h1>
+            </div>
+        </div>
+
+        <div class="panel">
+            <form th:action="${isEdit} ? @{/products/{id}(id=${productId})} : @{/products}"
+                  th:object="${product}" method="post">
+
+                <div class="form-row cols-2">
+                    <div class="field">
+                        <label>SKU</label>
+                        <input type="text" th:field="*{sku}" th:classappend="${#fields.hasErrors('sku')} ? 'invalid'">
+                        <div class="error-text" th:if="${#fields.hasErrors('sku')}" th:errors="*{sku}"></div>
+                    </div>
+                    <div class="field">
+                        <label>Name</label>
+                        <input type="text" th:field="*{name}" th:classappend="${#fields.hasErrors('name')} ? 'invalid'">
+                        <div class="error-text" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Description</label>
+                    <textarea rows="2" th:field="*{description}"></textarea>
+                </div>
+
+                <div class="form-row cols-3">
+                    <div class="field">
+                        <label>Price</label>
+                        <input type="number" step="0.01" min="0" th:field="*{price}" th:classappend="${#fields.hasErrors('price')} ? 'invalid'">
+                        <div class="error-text" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+                    </div>
+                    <div class="field">
+                        <label>Quantity</label>
+                        <input type="number" min="0" th:field="*{quantity}" th:classappend="${#fields.hasErrors('quantity')} ? 'invalid'">
+                        <div class="error-text" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></div>
+                        <div class="hint" th:if="${isEdit}">Use the Stock page to adjust quantity with a tracked reason.</div>
+                    </div>
+                    <div class="field">
+                        <label>Reorder Level</label>
+                        <input type="number" min="0" th:field="*{reorderLevel}">
+                    </div>
+                </div>
+
+                <div class="form-row cols-2">
+                    <div class="field">
+                        <label>Category</label>
+                        <select th:field="*{categoryId}">
+                            <option value="">— None —</option>
+                            <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Supplier</label>
+                        <select th:field="*{supplierId}">
+                            <option value="">— None —</option>
+                            <option th:each="s : ${suppliers}" th:value="${s.id}" th:text="${s.name}"></option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Product</button>
+                    <a th:href="@{/products}" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>

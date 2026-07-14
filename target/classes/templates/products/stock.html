@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/nav :: head('Stock · ' + ${product.name})}"></head>
+<body>
+<div class="app-shell">
+    <aside th:replace="~{fragments/nav :: sidebar('products')}"></aside>
+
+    <main class="main-content">
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+
+        <div class="page-head">
+            <div>
+                <p class="eyebrow">Stock Movement</p>
+                <h1 class="page-title" th:text="${product.name}">Product</h1>
+                <p class="page-sub"><span class="bin-tag" th:text="${product.sku}"></span></p>
+            </div>
+            <a th:href="@{/products}" class="btn btn-outline btn-sm">&larr; Back to products</a>
+        </div>
+
+        <div class="stat-grid" style="grid-template-columns: 1fr 2fr;">
+            <div class="panel stat">
+                <div class="stat-label">On Hand</div>
+                <div class="stat-value">
+                    <span class="stamp" th:classappend="${product.lowStock} ? 'stamp-warn' : 'stamp-ok'"
+                          th:text="${product.quantity}"></span>
+                </div>
+                <div class="hint mt-1" th:text="'Reorder level: ' + ${product.reorderLevel}"></div>
+            </div>
+
+            <div class="panel">
+                <div class="stat-label mb-2">Record Movement</div>
+                <form th:action="@{/products/{id}/stock(id=${product.id})}" th:object="${stockRequest}" method="post"
+                      style="display:grid; grid-template-columns: 1fr 1fr 2fr auto; gap: 0.8rem; align-items:end;">
+                    <div class="field mb-0">
+                        <label>Type</label>
+                        <select th:field="*{type}">
+                            <option value="STOCK_IN">Stock In</option>
+                            <option value="STOCK_OUT">Stock Out</option>
+                        </select>
+                    </div>
+                    <div class="field mb-0">
+                        <label>Quantity</label>
+                        <input type="number" min="1" th:field="*{quantity}" th:classappend="${#fields.hasErrors('quantity')} ? 'invalid'">
+                        <div class="error-text" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></div>
+                    </div>
+                    <div class="field mb-0">
+                        <label>Reason (optional)</label>
+                        <input type="text" th:field="*{reason}" placeholder="e.g. New shipment, Order #123">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3 class="mb-2" style="font-size:1.05rem;"><i class="bi bi-journal-text me-2"></i>Transaction History</h3>
+            <div class="ledger-wrap">
+                <table class="ledger">
+                    <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Quantity</th>
+                        <th>Reason</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="t : ${history}">
+                        <td class="mono muted" th:text="${#temporals.format(t.createdAt, 'dd MMM yyyy, HH:mm')}"></td>
+                        <td>
+                            <span class="stamp" th:classappend="${t.type.name() == 'STOCK_IN'} ? 'stamp-ok' : 'stamp-warn'"
+                                  th:text="${t.type}"></span>
+                        </td>
+                        <td class="mono" th:text="${t.quantity}"></td>
+                        <td th:text="${t.reason} ?: '—'"></td>
+                    </tr>
+                    <tr class="empty-row" th:if="${#lists.isEmpty(history)}">
+                        <td colspan="4">No stock movements recorded yet.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

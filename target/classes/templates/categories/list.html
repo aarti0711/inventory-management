@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/nav :: head('Categories')}"></head>
+<body>
+<div class="app-shell">
+    <aside th:replace="~{fragments/nav :: sidebar('categories')}"></aside>
+
+    <main class="main-content">
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+
+        <div class="page-head">
+            <div>
+                <p class="eyebrow">Catalog</p>
+                <h1 class="page-title">Categories</h1>
+            </div>
+            <a th:href="@{/categories/new}" class="btn btn-primary"><i class="bi bi-plus-lg"></i>New Category</a>
+        </div>
+
+        <div class="panel">
+            <div class="ledger-wrap">
+                <table class="ledger">
+                    <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Products</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c : ${categories}">
+                        <td><strong th:text="${c.name}"></strong></td>
+                        <td class="muted" th:text="${c.description}"></td>
+                        <td><span class="mono" th:text="${c.productCount}"></span></td>
+                        <td class="text-end">
+                            <a th:href="@{/categories/{id}/edit(id=${c.id})}" class="btn btn-outline btn-sm">Edit</a>
+                            <form th:action="@{/categories/{id}/delete(id=${c.id})}" method="post" style="display:inline"
+                                  onsubmit="return confirm('Delete this category?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr class="empty-row" th:if="${#lists.isEmpty(categories)}">
+                        <td colspan="4">No categories yet — create one to start organizing products.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>
