@@ -36,7 +36,7 @@ Deleting a product/category/supplier and stock adjustments use plain HTML forms 
 - **Low-stock report** — products at or below their reorder level
 - **Inventory valuation** — total value of stock on hand (price × quantity)
 - Centralized validation and error handling (404 / 409 / 400 with structured JSON errors)
-- H2 in-memory database by default (zero setup) — MySQL config included, just uncomment
+- MySQL config included
 - Swagger / OpenAPI UI for exploring the API
 - Seeds a handful of sample products/categories/suppliers on first run
 
