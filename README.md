@@ -68,10 +68,6 @@ mvn spring-boot:run
 The app starts on **http://localhost:8080**.
 
 - Swagger UI: http://localhost:8080/swagger-ui.html
-- H2 console: http://localhost:8080/h2-console  
-  JDBC URL: `jdbc:h2:mem:inventorydb`, user `sa`, empty password
-
-To switch to MySQL, edit `src/main/resources/application.properties`: comment out the H2 block and uncomment/configure the MySQL block, then add your DB credentials.
 
 ## API overview
 
